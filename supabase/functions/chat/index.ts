@@ -1665,6 +1665,22 @@ interface TelemetryContext {
   leakageRepairTimeoutMs: number | null;
   providerUsage: ChatProviderUsage | null;
   activeProjectBilling: string;
+  enableWebSearch: boolean;
+}
+
+function computeQualityFlag(score: number | null): 'satisfatoria' | 'degradada' | 'insuficiente' {
+  if (score === null || score < 0.3) return 'insuficiente';
+  if (score < 0.75) return 'degradada';
+  return 'satisfatoria';
+}
+
+function determineGenerationProvider(
+  activeProjectBilling: string,
+  retrievalMode: string,
+  enableWebSearch: boolean
+): string {
+  if (enableWebSearch && retrievalMode !== 'model_grounded') return 'web_grounded';
+  return activeProjectBilling;
 }
 
 function buildTimingBudgetMetadata(ctx: TelemetryContext) {
@@ -1706,13 +1722,17 @@ async function recordTelemetry(
       response_text: responseText,
       response_status: responseStatus,
       used_rag: usedRag,
-      used_external_web: false,
+      used_external_web: determineGenerationProvider(ctx.activeProjectBilling, ctx.retrievalMode, ctx.enableWebSearch) === 'web_grounded',
       used_model_general_knowledge: !usedRag,
       rag_confidence_score: ctx.retrievalTopScore || null,
       search_result_count: ctx.searchResultCount,
       chunks_selected_count: ctx.selectedChunkIds.length,
       citations_count: citationsCount,
       model_name: modelName,
+      generation_provider: determineGenerationProvider(ctx.activeProjectBilling, ctx.retrievalMode, ctx.enableWebSearch),
+      quality_flag: computeQualityFlag(ctx.ragQualityScore),
+      response_mode: ctx.responseMode,
+      retrieval_mode: ctx.retrievalMode,
       prompt_tokens_estimate: promptEstimate,
       response_tokens_estimate: responseEstimate,
       latency_ms: totalLatency,
@@ -1737,6 +1757,8 @@ async function recordTelemetry(
         source_target: ctx.sourceTargetLabel,
         source_target_status: ctx.sourceTargetStatus,
         active_project_billing: ctx.activeProjectBilling,
+        quality_flag: computeQualityFlag(ctx.ragQualityScore),
+        generation_provider: determineGenerationProvider(ctx.activeProjectBilling, ctx.retrievalMode, ctx.enableWebSearch),
       },
     })
     .select('id')
@@ -1757,7 +1779,7 @@ async function recordTelemetry(
     needs_content_gap_review: !usedRag,
     gap_reason: usedRag ? null : 'sem_cobertura_documental',
     used_rag: usedRag,
-    used_external_web: false,
+    used_external_web: determineGenerationProvider(ctx.activeProjectBilling, ctx.retrievalMode, ctx.enableWebSearch) === 'web_grounded',
     chat_metric_id: chatMetricRow?.id ?? null,
   });
 
@@ -2606,6 +2628,7 @@ REESCRITA OBRIGATORIA:
         streamInitTimeoutMs: streamInitTimeoutMsUsed,
         leakageRepairTimeoutMs: leakageRepairTimeoutMsUsed,
         activeProjectBilling: activeProjectBilling,
+        enableWebSearch: generationStrategy.enableWebSearch,
       };
 
       await recordTelemetry(
@@ -2795,6 +2818,8 @@ REESCRITA OBRIGATORIA:
           structuredTimeoutMs: structuredTimeoutMsUsed,
           streamInitTimeoutMs: streamInitTimeoutMsUsed,
           leakageRepairTimeoutMs: leakageRepairTimeoutMsUsed,
+          activeProjectBilling: activeProjectBilling,
+          enableWebSearch: generationStrategy.enableWebSearch,
         };
 
         await recordTelemetry(
@@ -2916,6 +2941,8 @@ REESCRITA OBRIGATORIA:
         structuredTimeoutMs: structuredTimeoutMsUsed,
         streamInitTimeoutMs: streamInitTimeoutMsUsed,
         leakageRepairTimeoutMs: leakageRepairTimeoutMsUsed,
+        activeProjectBilling: activeProjectBilling,
+        enableWebSearch: generationStrategy.enableWebSearch,
       };
 
       void readSseText(telemetryStream)

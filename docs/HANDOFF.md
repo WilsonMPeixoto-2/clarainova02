@@ -9,10 +9,10 @@
 - Commit de base oficial: `6770c85d62dd8d01fa1b7324fac03a88bdb6d099`
 
 ## Estado atual resumido
-- Fase atual: BLOCOS 1 a 5 concluídos (Web Search restrito a domínios oficiais adicionado ao motor RAG).
-- Bloco ativo: BLOCO 6 — Observabilidade custo x qualidade
+- Fase atual: BLOCOS 1 a 6 concluídos (Observabilidade custo x qualidade adicionada).
+- Bloco ativo: BLOCO 7 — Vertex AI Lab / Experiments
 - Status da sessão: `session_in_progress`
-- Próxima ação recomendada: Tratar a observabilidade (telemetria mínima cruzando tokens, provedores e modo de resposta).
+- Próxima ação recomendada: Iniciar experimentos controlados no Vertex AI ou validar dashboards de observabilidade no Supabase.
 
 ## Incidente fechado
 - Em `2026-04-05`, a CLARA entrou em regressão grave de qualidade no caminho de fallback grounded: a recuperação passou a devolver fragmentos burocráticos e linhas incompletas mesmo com retrieval relevante.
