@@ -21,10 +21,10 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { toast } from 'sonner';
 
 const STARTER_PROMPTS = [
-  { text: 'Como incluir um documento externo no SEI-Rio?', meta: 'Passo a passo · ~3 etapas' },
-  { text: 'Como montar um bloco de assinatura para outra unidade?', meta: 'Guia operacional · referências' },
-  { text: 'Como enviar um processo para mais de uma unidade?', meta: 'Procedimento · conferências' },
-  { text: 'Quais etapas devo conferir antes de encaminhar um processo?', meta: 'Checklist · validação' },
+  { text: 'Como incluir um documento externo no SEI-Rio?' },
+  { text: 'Como montar um bloco de assinatura para outra unidade?' },
+  { text: 'Como enviar um processo para mais de uma unidade?' },
+  { text: 'Quais etapas devo conferir antes de encaminhar um processo?' },
 ];
 
 type ChatPanelMode = 'compact' | 'medium' | 'wide' | 'fullscreen';
@@ -200,8 +200,6 @@ const ChatSheet = () => {
     isStreaming,
     responseMode,
     runtimeMode,
-    runtimeLabel,
-    runtimeDescription,
     closeChat,
     sendMessage,
     clearMessages,
@@ -222,7 +220,7 @@ const ChatSheet = () => {
 
   const resolvedPanelWidth = useMemo(() => {
     if (typeof window === 'undefined') {
-      return MIN_PANEL_WIDTH;
+      return 540;
     }
 
     if (isMobile || panelMode === 'fullscreen') {
@@ -233,8 +231,7 @@ const ChatSheet = () => {
       return clampPanelWidth(customWidth);
     }
 
-    const ratio = CHAT_PANEL_PRESETS.find((preset) => preset.mode === panelMode)?.ratio ?? 0.75;
-    return clampPanelWidth(Math.round(window.innerWidth * ratio));
+    return clampPanelWidth(540);
   }, [customWidth, isMobile, panelMode]);
 
   useEffect(() => {
@@ -499,37 +496,16 @@ const ChatSheet = () => {
       ? '100vw'
       : customWidth
         ? `${customWidth}px`
-        : CHAT_PANEL_PRESETS.find((preset) => preset.mode === panelMode)?.width ?? 'clamp(860px, 75vw, 1480px)';
+        : '540px';
 
   const assistantMessageMaxWidth = isMobile ? 'max-w-[96%]' : 'max-w-[94%]';
   const activeLoadingPhase = LOADING_PHASES[loadingPhaseIndex];
-  const isPreviewMode = runtimeMode === 'preview';
-  const isMockMode = runtimeMode === 'mock';
+  const inputPlaceholder = "Como posso te ajudar no SEI-Rio?";
   const hasMessages = messages.length > 0;
-  const responseModePresentation = getChatResponseModePresentation(responseMode);
-  const showRuntimePill = runtimeMode !== 'online' || !hasMessages;
-  const showRuntimeBanner = runtimeMode !== 'online' && !hasMessages;
-  const showRuntimeInlineNote = runtimeMode !== 'online' && hasMessages;
-  const headerContextLabel = hasMessages ? 'Sessao ativa' : 'Consulta institucional ao SEI-Rio';
-  const responseModeHelperCopy = hasMessages
-    ? 'Alterne o tom quando quiser mais objetividade ou mais contexto.'
-    : 'Escolha o tom da resposta antes de comecar. Voce pode mudar isso a qualquer momento.';
-  const composerSupportCopy = hasMessages
-    ? 'Referencias e cautelas aparecem ao final sempre que houver base aplicavel.'
-    : 'Voce pode comecar com uma pergunta curta ou colar um contexto maior para eu organizar a orientacao.';
+  const headerContextLabel = hasMessages ? 'Sessão ativa' : 'Consulta institucional ao SEI-Rio';
   const showHeaderActionLabels = !isMobile && resolvedPanelWidth >= 1180;
-  const showSizeControlLabel = !isMobile && resolvedPanelWidth >= 1280;
-  const showPanelSizeControl = !isMobile && (!hasMessages || resolvedPanelWidth >= 1220);
+  const showPanelSizeControl = false;
   const isDenseDesktopHeader = !isMobile && hasMessages && resolvedPanelWidth < 1120;
-  const inputPlaceholder = isPreviewMode
-    ? responseMode === 'direto'
-      ? 'Pergunte para experimentar uma resposta mais objetiva nesta demonstração da CLARA...'
-      : 'Pergunte para experimentar um passo a passo guiado nesta demonstração da CLARA...'
-    : isMockMode
-      ? responseMode === 'direto'
-        ? 'Pergunte para experimentar o modo direto da CLARA...'
-        : 'Pergunte para experimentar o modo didático da CLARA...'
-      : responseModePresentation.placeholder;
 
   if (typeof document === 'undefined') {
     return null;
@@ -604,14 +580,14 @@ const ChatSheet = () => {
                   <ClaraMonogram className="h-6 w-6" title="" />
                 </span>
                 <div className="min-w-0">
-                  <div className="chat-header-title-row">
+                  <div className="chat-header-title-row flex items-center gap-2">
                     <p id="clara-chat-title" className="text-sm font-semibold text-foreground">CLARA</p>
+                    <span className="flex h-2 w-2 relative">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(var(--clara-emerald))] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(var(--clara-emerald))] shadow-[0_0_8px_hsl(var(--clara-emerald))]"></span>
+                    </span>
                   </div>
                   <p className="chat-header-context-label">{headerContextLabel}</p>
-                  <div className="chat-header-meta-row">
-                    {showRuntimePill && <span className="chat-status-pill" data-mode={runtimeMode}>{runtimeLabel}</span>}
-                    <span className="chat-response-mode-pill" data-mode={responseMode}>{responseModePresentation.label}</span>
-                  </div>
                 </div>
               </div>
 
@@ -663,7 +639,7 @@ const ChatSheet = () => {
                       visibleLabel="PDF"
                       showLabel={showHeaderActionLabels}
                     >
-                      {isExportingPdf ? <CircleNotch size={16} className="animate-spin" /> : <DownloadSimple size={16} />}
+                      {isExportingPdf ? <CircleNotch size={16} className="animate-spin" /> : <DownloadSimple size={16} weight="light" />}
                     </ChatHeaderActionButton>
 
                     <ChatHeaderActionButton
@@ -674,7 +650,7 @@ const ChatSheet = () => {
                       visibleLabel="Imprimir"
                       showLabel={showHeaderActionLabels}
                     >
-                      {isPrintingPdf ? <CircleNotch size={16} className="animate-spin" /> : <Printer size={16} />}
+                      {isPrintingPdf ? <CircleNotch size={16} className="animate-spin" /> : <Printer size={16} weight="light" />}
                     </ChatHeaderActionButton>
                   </>
                 )}
@@ -687,7 +663,7 @@ const ChatSheet = () => {
                     visibleLabel="Limpar"
                     showLabel={showHeaderActionLabels}
                   >
-                    <Trash size={16} />
+                    <Trash size={16} weight="light" />
                   </ChatHeaderActionButton>
                 )}
 
@@ -697,7 +673,7 @@ const ChatSheet = () => {
                   className="is-quiet"
                   label="Fechar chat"
                 >
-                  <X size={18} />
+                  <X size={18} weight="light" />
                 </ChatHeaderActionButton>
               </div>
             </div>
@@ -718,47 +694,26 @@ const ChatSheet = () => {
               onWheelCapture={(event) => event.stopPropagation()}
             >
               <div className={`px-4 py-4 md:px-5 ${hasMessages ? 'space-y-3' : 'space-y-5'}`}>
-                {showRuntimeBanner && (
-                  <section className="chat-runtime-banner" data-mode={runtimeMode} aria-label={runtimeLabel}>
-                    <div className="chat-runtime-banner-head">
-                      <span className="chat-runtime-banner-badge">{runtimeLabel}</span>
-                      <span className="chat-runtime-banner-kicker">Estado atual</span>
-                    </div>
-                    <p className="chat-runtime-banner-copy">{runtimeDescription}</p>
-                  </section>
-                )}
 
-                {showRuntimeInlineNote && (
-                  <section className="chat-runtime-inline-note" data-mode={runtimeMode} aria-label={runtimeLabel}>
-                    <span className="chat-runtime-inline-badge">{runtimeLabel}</span>
-                    <p className="chat-runtime-inline-copy">{runtimeDescription}</p>
-                  </section>
-                )}
 
                 {messages.length === 0 && !isLoading && (
-                  <div className="chat-empty-state">
-                    <div className="chat-empty-avatar">
-                      <ClaraMonogram className="w-8 h-8" title="" />
+                  <div className="chat-empty-state max-w-md mx-auto text-center py-12">
+                    <div className="chat-empty-avatar mx-auto mb-6">
+                      <ClaraMonogram className="w-6 h-6" title="" />
                     </div>
                     <p className="chat-empty-title">
-                      {isPreviewMode ? 'O que voce quer testar agora?' : 'Destrave a proxima etapa.'}
-                    </p>
-                    <p className="chat-empty-copy">
-                      {isPreviewMode
-                        ? 'Experimente uma pergunta e veja como a CLARA organiza a orientacao com referencias e cautelas.'
-                        : 'Pergunte sobre assinatura, tramitacao, documentos ou revisao de fluxo. Eu organizo o caminho com clareza e o nivel de detalhe que voce escolher.'}
+                      Como posso apoiar sua tarefa no SEI-Rio hoje?
                     </p>
 
-                    <div className="chat-starter-grid mt-5">
+                    <div className="flex flex-col gap-2 mt-4 text-left">
                       {STARTER_PROMPTS.map((prompt) => (
                         <button
                           key={prompt.text}
                           type="button"
-                          className="chat-starter-chip"
+                          className="chat-starter-chip text-left text-xs text-foreground/90 bg-[hsl(var(--surface-2)/0.5)] border border-[hsl(var(--border-subtle))] hover:border-primary/30 hover:bg-[hsl(var(--surface-2)/0.8)] px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer"
                           onClick={() => sendMessage(prompt.text)}
                         >
                           {prompt.text}
-                          <span className="chat-starter-chip-meta">{prompt.meta}</span>
                         </button>
                       ))}
                     </div>
@@ -873,7 +828,7 @@ const ChatSheet = () => {
                     setShowNewMessageIndicator(false);
                   }}
                 >
-                  <ArrowDown size={14} weight="bold" />
+                  <ArrowDown size={14} weight="light" />
                   <span>Nova resposta</span>
                 </button>
               </div>
@@ -883,42 +838,35 @@ const ChatSheet = () => {
               onSubmit={handleSubmit}
               className="chat-composer-form px-4 py-3 border-t border-[hsl(var(--border-subtle))] bg-[hsl(var(--surface-1))]"
             >
-              <div className={`chat-response-mode-shell ${hasMessages ? 'is-compact' : ''}`} aria-label="Modo de resposta">
-                <div className="chat-response-mode-head">
-                  <p className="chat-response-mode-kicker">Modo de resposta</p>
-                  {!hasMessages && (
-                    <p className="chat-response-mode-copy">
-                      {responseModeHelperCopy}
-                    </p>
-                  )}
-                </div>
-                <div className="chat-response-mode-toggle" role="group" aria-label="Selecionar modo de resposta">
+              <div className="flex items-center justify-between gap-4 mb-3.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+                  Modo de resposta
+                </span>
+                <div className="flex items-center bg-[hsl(var(--surface-3)/0.8)] border border-[hsl(var(--border-subtle))] p-0.5 rounded-full" role="group" aria-label="Selecionar modo de resposta">
                   {CHAT_RESPONSE_MODES.map((modeOption) => {
                     const optionPresentation = getChatResponseModePresentation(modeOption);
                     const isActive = responseMode === modeOption;
 
                     return (
-                      <motion.button
+                      <button
                         key={modeOption}
                         type="button"
                         onClick={() => setResponseMode(modeOption)}
                         disabled={isLoading || isStreaming}
-                        className={`chat-response-mode-option ${isActive ? 'is-active' : ''}`}
+                        className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                          isActive
+                            ? 'bg-primary text-primary-foreground shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
                         aria-pressed={isActive}
-                        data-mode={modeOption}
-                        layout
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       >
-                        <span className="chat-response-mode-option-title">{optionPresentation.label}</span>
-                        <span className="chat-response-mode-option-copy">
-                          {hasMessages ? optionPresentation.selectionHint : optionPresentation.description}
-                        </span>
-                      </motion.button>
+                        {optionPresentation.label}
+                      </button>
                     );
                   })}
                 </div>
               </div>
-              <div className="chat-composer-box flex items-end gap-2 rounded-xl border border-[hsl(var(--border-subtle))] bg-[hsl(var(--surface-2)/0.6)] px-3 py-1.5 focus-within:border-primary/40 transition-colors">
+              <div className="chat-composer-box flex items-end gap-2 rounded-2xl border border-[hsl(var(--border-subtle))] bg-[hsl(var(--surface-2)/0.85)] px-4 py-2.5 focus-within:border-primary/45 focus-within:ring-1 focus-within:ring-primary/20 transition-all duration-200 shadow-sm">
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -928,34 +876,17 @@ const ChatSheet = () => {
                   maxLength={2000}
                   aria-label="Sua pergunta para a CLARA"
                   rows={2}
-                  className="chat-composer-textarea flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none resize-none"
+                  className="chat-composer-textarea flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 outline-none resize-none leading-relaxed h-[44px] min-h-[44px]"
                   disabled={isLoading || !isOnline}
                 />
                 <button
                   type="submit"
                   disabled={(!input.trim() && !isPulsing) || isLoading || !isOnline}
-                  className={`chat-composer-submit mb-1 p-2 rounded-lg disabled:opacity-30 disabled:cursor-not-allowed ${isPulsing ? 'animate-pulse scale-90 opacity-80' : ''} transition-all duration-300`}
+                  className="chat-composer-submit p-2 bg-primary text-primary-foreground rounded-xl disabled:opacity-20 disabled:bg-transparent disabled:text-muted-foreground hover:scale-105 active:scale-95 transition-all duration-200 shrink-0 cursor-pointer"
                   aria-label="Enviar mensagem"
                 >
-                  <PaperPlaneRight size={18} />
+                  <PaperPlaneRight size={16} weight="light" />
                 </button>
-              </div>
-              <div className="chat-composer-meta flex flex-wrap items-center justify-between gap-2 mt-2">
-                {(!hasMessages || isPreviewMode) ? (
-                  <p className="chat-composer-footnote text-[10px] text-muted-foreground/60">
-                    {isPreviewMode
-                      ? 'Ambiente demonstrativo: respostas e referencias servem para validar a experiencia da CLARA.'
-                      : composerSupportCopy}
-                  </p>
-                ) : <span />}
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground/50 ml-auto">
-                  <span className="font-mono">
-                    {input.length} / 2000
-                  </span>
-                  <span className="chat-composer-shortcut hidden sm:inline">
-                    Enter envia. Shift + Enter cria nova linha.
-                  </span>
-                </div>
               </div>
             </form>
           </motion.aside>

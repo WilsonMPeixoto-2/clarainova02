@@ -82,24 +82,24 @@
 
 @layer base {
   :root {
-    /* Cinematic color pipeline */
-    --bg-base: 218 58% 5%;
-    --bg-elev: 218 42% 9%;
-    --text-primary: 210 38% 97%;
-    --text-secondary: 210 21% 80%;
-    --gold-1: 38 68% 72%;
-    --gold-2: 30 98% 61%;
-    --teal-1: 184 78% 58%;
-    --stroke: 216 34% 22%;
-    --shadow: 218 56% 4%;
-    --glow: 33 92% 68%;
-    --noise-opacity: 0.045;
-    --vignette-deep: 216 28% 12%;
-    --highlight-gold: hsl(var(--gold-2) / 0.4);
-    --film-haze: hsl(var(--bg-base) / 0.22);
-    --cta-elevation: 0 12px 30px hsl(var(--shadow) / 0.42);
+    /* Cinematic color pipeline - Awwwards-Tier Premium Void */
+    --bg-base: 220 35% 3.5%;
+    --bg-elev: 220 24% 7%;
+    --text-primary: 210 40% 98%;
+    --text-secondary: 210 18% 78%;
+    --gold-1: 42 50% 75%;
+    --gold-2: 38 68% 68%;
+    --teal-1: 184 55% 72%;
+    --stroke: 220 20% 12%;
+    --shadow: 220 35% 2%;
+    --glow: 184 55% 72%;
+    --noise-opacity: 0.035;
+    --vignette-deep: 220 35% 4%;
+    --highlight-gold: hsl(var(--gold-1) / 0.25);
+    --film-haze: hsl(var(--bg-base) / 0.16);
+    --cta-elevation: 0 16px 40px hsl(var(--shadow) / 0.52);
 
-    /* CLARA Design System - mapped to cinematic tokens */
+    /* CLARA Design System - mapped to premium cinematic tokens */
     --background: var(--bg-base);
     --foreground: var(--text-primary);
 
@@ -112,21 +112,21 @@
     --primary: var(--gold-1);
     --primary-foreground: var(--bg-base);
 
-    --secondary: 216 35% 18%;
+    --secondary: 220 20% 10%;
     --secondary-foreground: var(--text-primary);
 
-    --muted: 216 30% 15%;
-    --muted-foreground: 210 20% 72%;
+    --muted: 220 20% 8%;
+    --muted-foreground: 210 15% 70%;
 
-    --accent: var(--gold-2);
+    --accent: var(--teal-1);
     --accent-foreground: var(--bg-base);
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: var(--text-primary);
 
     --border: var(--stroke);
-    --input: 216 30% 18%;
-    --ring: var(--gold-1);
+    --input: 220 20% 10%;
+    --ring: var(--teal-1);
 
     /* Typography pairings */
     --font-heading: 'Fraunces Variable', Georgia, serif;
@@ -907,7 +907,7 @@
     .hero-shell {
       --hero-copy-max: min(54%, 760px);
       --hero-copy-pad-right: clamp(1.8rem, 3.2cqi, 2.6rem);
-      --hero-object-position: 76% 42%;
+      --hero-object-position: 84% 42%;
     }
   }
 
@@ -915,7 +915,7 @@
     .hero-shell {
       --hero-copy-max: min(50%, 920px);
       --hero-copy-pad-right: clamp(2.2rem, 4cqi, 3.4rem);
-      --hero-object-position: 73% 42%;
+      --hero-object-position: 86% 42%;
     }
 
     .hero-title {
@@ -943,7 +943,7 @@
     .hero-shell {
       --hero-copy-max: min(47%, 1000px);
       --hero-copy-pad-right: clamp(2.4rem, 4.2cqi, 4rem);
-      --hero-object-position: 69% 42%;
+      --hero-object-position: 90% 42%;
     }
 
     .hero-title {
@@ -971,7 +971,7 @@
     .hero-shell {
       --hero-copy-max: min(44%, 1100px);
       --hero-copy-pad-right: clamp(2.8rem, 4cqi, 4.4rem);
-      --hero-object-position: 65% 42%;
+      --hero-object-position: 93% 42%;
     }
 
     .hero-title {
@@ -1955,6 +1955,8 @@
       radial-gradient(circle at 30% 30%, hsl(var(--gold-2) / 0.18), transparent 46%),
       linear-gradient(145deg, hsl(var(--surface-2) / 0.94), hsl(var(--surface-1) / 0.74));
     box-shadow: 0 14px 32px hsl(var(--shadow) / 0.2);
+    border-radius: 50%;
+    overflow: hidden;
   }
 
 .chat-brand-mark img,
@@ -3464,12 +3466,35 @@
 
   .chat-reference-item {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.6rem;
-    align-items: start;
+    align-items: center;
     font-size: 0.84rem;
     line-height: 1.68;
     color: hsl(var(--text-secondary));
+  }
+
+  .chat-reference-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: hsl(var(--clara-cyan));
+    background: hsl(var(--clara-cyan) / 0.08);
+    border: 1px solid hsl(var(--clara-cyan) / 0.2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .chat-reference-back-link:hover {
+    background: hsl(var(--clara-cyan) / 0.18);
+    border-color: hsl(var(--clara-cyan) / 0.4);
+    transform: translateY(-1px);
   }
 
   .chat-reference-index {

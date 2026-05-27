@@ -1,30 +1,18 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import { SoftWaveDivider } from "@/components/animations/SoftWaveDivider";
+import TrustSection from "@/components/TrustSection";
 import GlobalStars from "@/components/animations/GlobalStars";
 import { useChat } from "@/hooks/useChatStore";
 import { DocumentMeta } from "@/components/DocumentMeta";
 import { useLocation } from "react-router-dom";
-
-const FeaturesSection = lazy(() => import("@/components/FeaturesSection"));
-const FAQSection = lazy(() => import("@/components/FAQSection"));
 import Footer from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-identity";
-
-const GenericSkeleton = () => (
-  <div className="w-full py-24 px-6 flex flex-col items-center justify-center gap-8 animate-pulse">
-    <div className="w-full max-w-[280px] h-10 bg-white/5 rounded-xl" />
-    <div className="w-full max-w-4xl h-[400px] bg-white/5 rounded-2xl" />
-  </div>
-);
 
 const IndexContent = () => {
   const { openChat } = useChat();
   const location = useLocation();
   const handledSearchRef = useRef<string | null>(null);
-
-
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -67,15 +55,10 @@ const IndexContent = () => {
       </a>
 
       <Header />
-      <main id="main-content" className="site-main-canvas">
+      <main id="main-content" className="site-main-canvas pb-6">
         <HeroSection />
-        <SoftWaveDivider />
         <div className="relative max-w-[100vw] overflow-hidden">
           <GlobalStars />
-          <Suspense fallback={<GenericSkeleton />}>
-            <FeaturesSection />
-            <FAQSection />
-          </Suspense>
         </div>
       </main>
       <Footer />

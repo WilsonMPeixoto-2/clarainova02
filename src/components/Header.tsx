@@ -31,9 +31,16 @@ const Header = () => {
     onClose: () => setMenuOpen(false),
   });
 
-  const navLinks: NavItem[] = [
-    { label: 'Funcionalidades', desktopLabel: 'Funcionalidades', to: '/#features', note: 'Capacidades e casos de uso' },
-    { label: 'Perguntas frequentes', desktopLabel: 'FAQ', to: '/#faq' },
+  const desktopNavLinks = [
+    { label: 'Funcionalidades', to: '/#funcionalidades' },
+    { label: 'FAQ', to: '/#faq' },
+    { label: 'Privacidade', to: '/privacidade' },
+    { label: 'Termos', to: '/termos' },
+  ];
+
+  const drawerLinks: NavItem[] = [
+    { label: 'Funcionalidades', to: '/#funcionalidades', note: 'O que a CLARA oferece' },
+    { label: 'FAQ', to: '/#faq', note: 'Perguntas frequentes' },
     { label: 'Política de Privacidade', to: '/privacidade', note: 'Uso e proteção de dados' },
     { label: 'Termos de Uso', to: '/termos', note: 'Condições de acesso ao serviço' },
     { label: 'Contato', href: SITE_CONTACT_MAILTO, note: SITE_CONTACT_EMAIL },
@@ -63,54 +70,55 @@ const Header = () => {
         role="banner"
       >
         <div className="container mx-auto max-w-[1580px] px-4 md:px-6 xl:px-8">
-          <div className="flex items-center h-16 gap-3 md:h-20 md:grid md:grid-cols-[minmax(250px,auto)_1fr_auto] md:gap-6">
+          <div className="flex items-center h-16 md:h-20 justify-between">
+            {/* Brand */}
             <Link
               to="/"
-              className="header-brand-link inline-flex items-center gap-3 shrink-0 min-w-[120px] sm:min-w-[150px] md:justify-self-start focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg"
+              className="header-brand-link inline-flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg"
             >
-              <ClaraMonogram className="h-9 w-9 shrink-0" />
+              <div className="relative flex items-center justify-center shrink-0">
+                <ClaraMonogram className="h-9 w-9" />
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(var(--clara-emerald))] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[hsl(var(--clara-emerald))] shadow-[0_0_8px_hsl(var(--clara-emerald))]"></span>
+                </span>
+              </div>
               <span className="header-brand-title text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-80">
                 {SITE_NAME}
               </span>
               <span className="sr-only">{SITE_NAME} - Página inicial</span>
             </Link>
 
-            
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center justify-center">
-              <nav className="header-nav" aria-label="Navegação principal">
-                {navLinks.map((link) => {
-                  const isActive = link.to ? isActiveLink(link.to) : false;
-                  const desktopLabel = link.desktopLabel ?? link.label;
-                  const className = `header-nav-link ${isActive ? 'is-active' : ''}`.trim();
-                  return link.to ? (
-                    <Link
-                      key={link.label}
-                      to={link.to}
-                      className={className}
-                      aria-current={isActive ? 'page' : undefined}
-                    >
-                      {desktopLabel}
-                    </Link>
-                  ) : (
-                    <a key={link.label} href={link.href} className={className}>{desktopLabel}</a>
-                  );
-                })}
-              </nav>
-            </div>
-  
-            <div className="ml-auto md:ml-0 flex items-center gap-2 md:gap-2.5 shrink-0 md:justify-self-end">
+            {/* Desktop Navigation - centered */}
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+              {desktopNavLinks.map((link) => {
+                const target = link.to;
+                const isActive = isActiveLink(target);
+                return (
+                  <Link
+                    key={link.label}
+                    to={link.to}
+                    className={`header-desktop-link ${isActive ? 'is-active' : ''}`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Actions */}
+            <div className="flex items-center gap-2 md:gap-2.5 shrink-0">
               <button
                 type="button"
                 className="header-pill header-pill-action header-chat-pill"
                 onClick={() => openChat()}
               >
-                <ChatCircle weight="duotone" size={16} aria-hidden="true" />
+                <ChatCircle weight="light" size={16} aria-hidden="true" />
                 Iniciar chat
               </button>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="header-pill header-pill-action"
+                className="header-pill header-pill-action header-menu-pill lg:hidden"
                 aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
@@ -160,7 +168,7 @@ const Header = () => {
               <div className="flex-1 px-4 py-6 space-y-6 overflow-y-auto">
                 <nav className="space-y-1" aria-label="Navegação principal">
                   <p className="px-3 pb-2 text-[11px] uppercase tracking-[0.11em] text-muted-foreground">Navegação e Avisos Legais</p>
-                  {navLinks.map((link) => {
+                  {drawerLinks.map((link) => {
                     const target = link.to ?? link.href ?? '/';
                     const isActive = isActiveLink(target);
                     const className = `group flex flex-col px-3 py-3 rounded-xl border transition-all duration-[150ms]
@@ -212,7 +220,7 @@ const Header = () => {
                     window.setTimeout(() => openChat(), 0);
                   }}
                 >
-                  <ChatCircle weight="duotone" size={18} aria-hidden="true" />
+                  <ChatCircle weight="light" size={18} aria-hidden="true" />
                   Chat com CLARA
                 </button>
                 <Link

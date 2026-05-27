@@ -3,9 +3,9 @@
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-brand: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --clara-cyan: 189 92% 69%;
-  --clara-violet: 251 88% 74%;
-  --clara-emerald: 164 58% 63%;
+  --clara-cyan: 184 55% 72%;
+  --clara-violet: 251 48% 74%;
+  --clara-emerald: 164 45% 63%;
 }
 
 body::before {
@@ -15,15 +15,15 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    linear-gradient(180deg, transparent, hsl(var(--bg-base) / 0.14)),
-    radial-gradient(circle at 14% 12%, hsl(var(--clara-cyan) / 0.07), transparent 24%),
-    radial-gradient(circle at 84% 10%, hsl(var(--gold-2) / 0.08), transparent 26%),
+    linear-gradient(180deg, transparent, hsl(var(--bg-base) / 0.18)),
+    radial-gradient(circle at 12% 10%, hsl(var(--clara-cyan) / 0.04), transparent 28%),
+    radial-gradient(circle at 88% 8%, hsl(var(--gold-1) / 0.04), transparent 30%),
     repeating-linear-gradient(
       90deg,
       transparent 0,
-      transparent 74px,
-      hsl(0 0% 100% / 0.015) 74px,
-      hsl(0 0% 100% / 0.015) 75px
+      transparent 79px,
+      hsl(0 0% 100% / 0.008) 79px,
+      hsl(0 0% 100% / 0.008) 80px
     );
 }
 
@@ -99,6 +99,25 @@ body::before {
   color: hsl(var(--muted-foreground) / 0.82);
 }
 
+/* Desktop inline navigation links */
+.header-desktop-link {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: hsl(var(--text-secondary));
+  border-radius: 999px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.header-desktop-link:hover {
+  color: hsl(var(--text-primary));
+  background: hsl(var(--text-primary) / 0.04);
+}
+
+.header-desktop-link.is-active {
+  color: hsl(var(--gold-1));
+}
+
 .header-desktop-nav {
   display: none;
 }
@@ -144,10 +163,34 @@ body::before {
 }
 
 .header-chat-pill {
-  border-color: hsl(var(--gold-1) / 0.26);
-  background:
-    linear-gradient(180deg, hsl(var(--gold-1) / 0.15), hsl(var(--surface-2) / 0.62));
-  box-shadow: 0 16px 32px hsl(var(--shadow) / 0.24), 0 0 20px hsl(var(--gold-2) / 0.08);
+  background: hsl(var(--gold-1)) !important;
+  color: hsl(var(--bg-base)) !important;
+  border-color: hsl(var(--gold-1)) !important;
+  box-shadow: 0 10px 24px hsl(var(--gold-1) / 0.15) !important;
+  font-weight: 700 !important;
+}
+
+.header-chat-pill:hover {
+  background: hsl(var(--gold-2)) !important;
+  border-color: hsl(var(--gold-2)) !important;
+  color: hsl(var(--bg-base)) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px hsl(var(--gold-1) / 0.25) !important;
+}
+
+.header-menu-pill {
+  border-color: hsl(var(--text-primary) / 0.04) !important;
+  background: hsl(var(--text-primary) / 0.02) !important;
+  box-shadow: none !important;
+  opacity: 0.8;
+  color: hsl(var(--text-primary) / 0.72) !important;
+}
+
+.header-menu-pill:hover {
+  opacity: 1;
+  border-color: hsl(var(--text-primary) / 0.1) !important;
+  background: hsl(var(--text-primary) / 0.05) !important;
+  color: hsl(var(--text-primary)) !important;
 }
 
 .clara-hero {
@@ -161,7 +204,9 @@ body::before {
 
 .hero-shell {
   width: min(100%, 98vw, 1820px);
-  min-height: clamp(840px, 94vh, 1120px);
+  min-height: clamp(700px, 90vh, 960px);
+  display: flex;
+  flex-direction: column;
   background:
     linear-gradient(140deg, hsl(var(--surface-1) / 0.7), hsl(var(--surface-0) / 0.38)),
     radial-gradient(circle at top right, hsl(var(--gold-2) / 0.1), transparent 36%);
@@ -174,7 +219,7 @@ body::before {
 
 .hero-shell::before {
   background:
-    linear-gradient(90deg, hsl(220 54% 5% / 0.9) 0%, hsl(218 42% 7% / 0.8) 20%, hsl(216 30% 10% / 0.48) 38%, transparent 68%),
+    linear-gradient(90deg, hsl(220 54% 5% / 0.88) 0%, hsl(218 42% 7% / 0.72) 18%, hsl(216 30% 10% / 0.4) 36%, transparent 62%),
     radial-gradient(circle at 84% 18%, hsl(var(--gold-2) / 0.14), transparent 24%),
     radial-gradient(circle at 74% 84%, hsl(var(--clara-cyan) / 0.08), transparent 28%);
 }
@@ -188,37 +233,116 @@ body::before {
 .hero-content-layer {
   position: relative;
   z-index: 2;
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.6rem);
-  align-items: end;
-  grid-template-columns: minmax(0, 1fr);
-  padding: clamp(1.35rem, 2.2vw, 2rem);
-}
-
-@media (min-width: 1024px) {
-  .hero-content-layer {
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.7fr);
-  }
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: auto;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(5.5rem, 9vh, 7.5rem);
 }
 
 .hero-copy-column {
-  align-self: stretch;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
+  width: min(100%, 580px);
 }
 
+/* Open text — no card/surface, sits directly on background */
+.hero-copy-open {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+
+/* Keep old class for compatibility but make it transparent */
 .hero-copy-surface {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.6rem);
   width: min(100%, 640px);
-  padding: clamp(1.25rem, 2.4vw, 1.85rem);
-  border-radius: clamp(1.5rem, 2.5vw, 2rem);
-  border: 1px solid hsl(var(--gold-1) / 0.14);
-  background:
-    linear-gradient(160deg, hsl(var(--surface-1) / 0.9), hsl(var(--surface-1) / 0.62)),
-    radial-gradient(circle at top left, hsl(var(--gold-1) / 0.08), transparent 30%);
-  backdrop-filter: blur(20px);
-  box-shadow:
-    0 28px 60px hsl(var(--shadow) / 0.3),
-    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+}
+
+/* === Hero Info Bar (bottom section) === */
+.hero-info-bar {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero-info-bar-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: clamp(1.2rem, 2.5vw, 1.8rem) clamp(1.2rem, 3vw, 2rem);
+  border-top: 1px solid hsl(var(--gold-1) / 0.15);
+  border-radius: 0 0 clamp(1.2rem, 2vw, 1.6rem) clamp(1.2rem, 2vw, 1.6rem);
+}
+
+@media (min-width: 640px) {
+  .hero-info-bar-inner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.hero-info-column {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.hero-info-icon-wrap {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  border: 1px solid hsl(var(--gold-1) / 0.2);
+  background: hsl(var(--gold-1) / 0.06);
+  color: hsl(var(--gold-1));
+}
+
+.hero-info-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--gold-1));
+  margin-bottom: 0.35rem;
+}
+
+.hero-info-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hero-info-links a,
+.hero-info-link-btn {
+  font-size: 0.82rem;
+  color: hsl(var(--text-secondary));
+  transition: color 180ms ease;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hero-info-links a:hover,
+.hero-info-link-btn:hover {
+  color: hsl(var(--text-primary));
+}
+
+.hero-info-note {
+  font-size: 0.78rem;
+  color: hsl(var(--text-secondary) / 0.65);
+  font-style: italic;
 }
 
 .badge-chip.is-secondary {
@@ -268,7 +392,7 @@ body::before {
 }
 
 .hero-support-headline {
-  max-width: 28rem;
+  max-width: 42rem;
   margin-top: 0.45rem;
   font-family: var(--font-body);
   font-weight: 500;
@@ -286,7 +410,7 @@ body::before {
 }
 
 .hero-description {
-  max-width: 30rem;
+  max-width: 45rem;
   font-size: clamp(0.98rem, 1.35vw, 1.08rem);
   line-height: 1.72;
   color: hsl(var(--muted-foreground) / 0.92);
@@ -337,14 +461,16 @@ body::before {
 
 .hero-panel-frame {
   width: 100%;
-  padding: clamp(1.15rem, 2.4vw, 1.5rem);
-  border-radius: 1.7rem;
-  border: 1px solid hsl(var(--gold-1) / 0.16);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 1.8rem;
+  border: 1px solid hsl(var(--text-primary) / 0.04);
   background:
-    linear-gradient(160deg, hsl(var(--surface-1) / 0.86), hsl(var(--surface-0) / 0.68)),
-    radial-gradient(circle at top right, hsl(var(--clara-cyan) / 0.1), transparent 34%);
-  backdrop-filter: blur(26px);
-  box-shadow: 0 28px 64px hsl(var(--shadow) / 0.3);
+    linear-gradient(160deg, hsl(var(--bg-elev) / 0.84), hsl(var(--bg-base) / 0.68)),
+    radial-gradient(circle at top right, hsl(var(--clara-cyan) / 0.04), transparent 36%);
+  backdrop-filter: blur(28px);
+  box-shadow:
+    0 32px 72px -8px hsl(var(--shadow) / 0.5),
+    inset 0 1px 0 hsl(0 0% 100% / 0.03);
 }
 
 .hero-panel-header {
@@ -937,25 +1063,27 @@ body::before {
 }
 
 .chat-empty-avatar {
-  width: 3.75rem;
-  height: 3.75rem;
-  border-radius: 1.25rem;
-  border: 1px solid hsl(var(--gold-1) / 0.22);
-  background:
-    radial-gradient(circle at 30% 30%, hsl(var(--gold-2) / 0.22), transparent 48%),
-    linear-gradient(145deg, hsl(var(--surface-2) / 0.92), hsl(var(--surface-1) / 0.72));
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--clara-cyan) / 0.22);
+  background: hsl(var(--clara-cyan) / 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 24px 54px hsl(var(--shadow) / 0.2);
+  box-shadow: 0 8px 24px -4px hsl(var(--clara-cyan) / 0.16);
+  color: hsl(var(--clara-cyan));
+  overflow: hidden;
 }
 
 .chat-empty-title {
-  margin-top: 0.78rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.28rem, 1.72vw, 1.68rem);
-  line-height: 1.02;
-  max-width: 15ch;
+  margin-top: 1.25rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 550;
+  color: hsl(var(--text-primary));
+  max-width: 28ch;
 }
 
 .chat-empty-copy {
@@ -1359,9 +1487,8 @@ body::before {
   }
 
   .hero-content-layer {
-    grid-template-columns: minmax(0, 1fr);
     padding: 1rem;
-    align-items: stretch;
+    padding-top: 5.5rem;
   }
 
   .hero-copy-surface,
@@ -2109,19 +2236,22 @@ body::before {
 }
 
 /* --- 15. HERO IMAGE AS ATMOSPHERE (Report 2, Item 1) --- */
+/* Image occupies right side; left side has opaque gradient for text readability */
 .hero-clara-video,
 .hero-clara-video img {
-  opacity: 0.6 !important;
+  opacity: 0.92;
+  filter: saturate(0.92) contrast(1.06);
 }
 
 .hero-video-vignette {
   background: linear-gradient(
-    to left,
-    transparent 0%,
-    hsl(var(--bg-base) / 0.15) 20%,
-    hsl(var(--bg-base) / 0.65) 50%,
-    hsl(var(--bg-base) / 0.95) 80%,
-    hsl(var(--bg-base)) 100%
+    to right,
+    hsl(var(--bg-base)) 0%,
+    hsl(var(--bg-base) / 0.96) 35%,
+    hsl(var(--bg-base) / 0.75) 55%,
+    hsl(var(--bg-base) / 0.30) 70%,
+    transparent 85%,
+    transparent 100%
   ) !important;
 }
 
@@ -2339,19 +2469,22 @@ body::before {
 /* CTA primary — differentiated from secondary */
 .hero-cta-primary.btn-cinematic-glow {
   background:
-    linear-gradient(180deg, hsl(var(--gold-1) / 0.28), hsl(var(--gold-2) / 0.14)) !important;
-  border-color: hsl(var(--gold-1) / 0.45) !important;
-  color: hsl(0 0% 100%) !important;
+    linear-gradient(180deg, hsl(var(--gold-1) / 0.16), hsl(var(--gold-2) / 0.06)) !important;
+  border-color: hsl(var(--gold-1) / 0.35) !important;
+  color: hsl(var(--text-primary)) !important;
   box-shadow:
-    0 16px 36px hsl(var(--shadow) / 0.3),
-    0 0 24px hsl(var(--gold-1) / 0.1),
-    inset 0 1px 0 hsl(0 0% 100% / 0.08) !important;
+    0 16px 40px hsl(var(--shadow) / 0.4),
+    0 0 28px hsl(var(--gold-1) / 0.08),
+    inset 0 1px 0 hsl(0 0% 100% / 0.06) !important;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease !important;
 }
 
 .hero-cta-primary.btn-cinematic-glow:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--gold-1) / 0.6) !important;
   box-shadow:
-    0 20px 44px hsl(var(--shadow) / 0.36),
-    0 0 32px hsl(var(--gold-1) / 0.16),
+    0 24px 48px hsl(var(--shadow) / 0.48),
+    0 0 38px hsl(var(--gold-1) / 0.22),
     inset 0 1px 0 hsl(0 0% 100% / 0.1) !important;
 }
 
@@ -2463,58 +2596,59 @@ body::before {
 }
 
 .chat-message-user {
-  background: linear-gradient(145deg, hsl(var(--gold-1) / 0.96) 0%, hsl(var(--gold-2) / 0.9) 100%);
-  box-shadow: 0 18px 34px hsl(var(--shadow) / 0.24), 0 0 24px hsl(var(--gold-1) / 0.08);
+  background: linear-gradient(145deg, hsl(var(--gold-1) / 0.92) 0%, hsl(var(--gold-2) / 0.85) 100%);
+  box-shadow: 0 16px 36px hsl(var(--shadow) / 0.22), 0 0 20px hsl(var(--gold-1) / 0.06);
 }
 
 .chat-user-message-shell,
 .chat-plain-response {
   display: grid;
-  gap: 0.38rem;
+  gap: 0.45rem;
 }
 
 .chat-message-eyebrow {
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: hsl(var(--text-secondary) / 0.72);
+  color: hsl(var(--text-secondary) / 0.64);
 }
 
 .chat-message-user .chat-message-eyebrow {
-  color: hsl(218 54% 12% / 0.6);
+  color: hsl(220 35% 4% / 0.5);
 }
 
 .chat-user-message-copy {
-  font-size: 0.98rem;
-  line-height: 1.72;
-  color: hsl(220 44% 10%);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: hsl(220 35% 4%);
 }
 
 .chat-message-assistant {
-  padding-inline: 1.18rem !important;
-  padding-block: 1.1rem 0.95rem !important;
-  font-size: 0.98rem;
-  border-color: hsl(var(--stroke) / 0.72);
-  background: linear-gradient(180deg, hsl(var(--surface-2) / 0.94), hsl(var(--surface-1) / 0.92));
+  padding-inline: 1.5rem !important;
+  padding-block: 1.25rem 1.15rem !important;
+  font-size: 0.96rem;
+  border-color: hsl(var(--text-primary) / 0.04) !important;
+  background: linear-gradient(180deg, hsl(var(--bg-elev) / 0.72), hsl(var(--bg-base) / 0.64)) !important;
+  backdrop-filter: blur(20px);
 }
 
 .chat-message-assistant[data-response-kind='structured'] {
-  padding-inline: 1.22rem !important;
-  padding-block: 1.22rem 1rem !important;
+  padding-inline: 1.6rem !important;
+  padding-block: 1.35rem 1.25rem !important;
 }
 
 .chat-message-assistant[data-chat-mode='direto'] {
-  border-color: hsl(var(--clara-cyan) / 0.24);
+  border-color: hsl(var(--teal-1) / 0.18) !important;
 }
 
 .chat-message-assistant[data-chat-mode='didatico'] {
-  border-color: hsl(var(--gold-1) / 0.24);
+  border-color: hsl(var(--gold-1) / 0.18) !important;
 }
 
 .chat-plain-response .clara-prose {
-  font-size: 1rem;
-  line-height: 1.78;
+  font-size: 0.96rem;
+  line-height: 1.72;
 }
 
 .chat-composer-form {
@@ -2779,30 +2913,31 @@ body::before {
 }
 
 .chat-step-card {
-  gap: 0.78rem !important;
-  padding: 1rem 1.06rem !important;
-  border-radius: 1.1rem !important;
-  border: 1px solid hsl(var(--stroke) / 0.68) !important;
-  background: linear-gradient(180deg, hsl(var(--surface-2) / 0.76), hsl(var(--surface-1) / 0.58)) !important;
+  gap: 0.85rem !important;
+  padding: 1.25rem 1.4rem !important;
+  border-radius: 1.3rem !important;
+  border: 1px solid hsl(var(--text-primary) / 0.04) !important;
+  background: linear-gradient(180deg, hsl(var(--bg-elev) / 0.8), hsl(var(--bg-base) / 0.62)) !important;
+  backdrop-filter: blur(20px);
 }
 
 .chat-structured-response[data-response-mode='direto'] .chat-step-card {
-  gap: 0.68rem !important;
-  padding: 0.9rem 0.98rem !important;
-  border-color: hsl(var(--clara-cyan) / 0.22) !important;
+  gap: 0.8rem !important;
+  padding: 1.15rem 1.3rem !important;
+  border-color: hsl(var(--teal-1) / 0.12) !important;
   background:
-    radial-gradient(circle at top right, hsl(var(--clara-cyan) / 0.08), transparent 34%),
-    linear-gradient(180deg, hsl(var(--surface-2) / 0.86), hsl(var(--surface-1) / 0.74)) !important;
+    radial-gradient(circle at top right, hsl(var(--teal-1) / 0.04), transparent 36%),
+    linear-gradient(180deg, hsl(var(--bg-elev) / 0.85), hsl(var(--bg-base) / 0.74)) !important;
 }
 
 .chat-structured-response[data-response-mode='didatico'] .chat-step-card {
-  padding: 1rem 1.06rem !important;
-  border: 1px solid hsl(var(--gold-1) / 0.18) !important;
-  border-left: 3px solid hsl(var(--gold-1) / 0.32) !important;
-  border-radius: 1.1rem !important;
+  padding: 1.25rem 1.4rem !important;
+  border: 1px solid hsl(var(--gold-1) / 0.12) !important;
+  border-left: 2px solid hsl(var(--gold-1) / 0.4) !important;
+  border-radius: 1.3rem !important;
   background:
-    radial-gradient(circle at top right, hsl(var(--gold-2) / 0.08), transparent 34%),
-    linear-gradient(180deg, hsl(var(--surface-2) / 0.78), hsl(var(--surface-1) / 0.58)) !important;
+    radial-gradient(circle at top right, hsl(var(--gold-1) / 0.04), transparent 36%),
+    linear-gradient(180deg, hsl(var(--bg-elev) / 0.8), hsl(var(--bg-base) / 0.62)) !important;
 }
 
 .chat-step-header {
@@ -3261,16 +3396,7 @@ body::before {
   margin-bottom: 0.3rem;
 }
 
-/* Hero image atmospheric reduction */
-.hero-clara-video,
-.hero-clara-video img {
-  opacity: 0.55 !important;
-  filter: saturate(0.8) contrast(1.05);
-}
-
-.hero-video-vignette {
-  background: linear-gradient(to left, transparent 20%, hsl(var(--bg-base) / 0.35) 50%, hsl(var(--bg-base) / 0.95) 85%) !important;
-}
+/* Hero image atmospheric reduction — handled in section 15 above */
 
 /* Inter-section breathing spacers */
 .knowledge-section {
