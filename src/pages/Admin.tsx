@@ -12,7 +12,8 @@ import {
   type IngestionStatus,
 } from "@/components/admin/admin-types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { hasSupabaseConfig, SUPABASE_UNAVAILABLE_MESSAGE, supabase } from "@/integrations/supabase/client";
+import { hasSupabaseConfig, SUPABASE_UNAVAILABLE_MESSAGE } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/app-client";
 import {
   DEFAULT_UPLOAD_GOVERNANCE_FORM,
   getKnowledgeCorpusLane,

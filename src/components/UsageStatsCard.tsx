@@ -10,7 +10,8 @@ import {
   ClockCountdown,
   TrendUp,
 } from "@phosphor-icons/react";
-import { hasSupabaseConfig, supabase } from "@/integrations/supabase/client";
+import { hasSupabaseConfig } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/app-client";
 
 interface TopicInsight {
   topic: string;
