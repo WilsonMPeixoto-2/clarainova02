@@ -1,0 +1,42 @@
+name: Final dependency validation
+on:
+  push:
+    branches: [maintenance/major-final-20261129-run]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Upgrade Vitest and verify
+        shell: bash
+        run: |
+          set -eu
+          npm ci --no-audit --no-fund
+          npx tsc -p tsconfig.app.json --pretty false > /tmp/base-app.log 2>&1 || true
+          grep -E '^.*error TS' /tmp/base-app.log | sort > /tmp/base-errors || true
+          npm install --no-fund --no-audit --save-dev vitest@5.1.2 @vitest/coverage-v8@5.1.2
+          npx tsc -p tsconfig.app.json --pretty false > /tmp/new-app.log 2>&1 || true
+          grep -E '^.*error TS' /tmp/new-app.log | sort > /tmp/new-errors || true
+          # Baseline already contains errors; never allow a new diagnostic.
+          comm -13 /tmp/base-errors /tmp/new-errors | tee /tmp/new-only
+          test ! -s /tmp/new-only
+          npm exec --yes --package=bun@1.4.5 -- bun install --lockfile-only --ignore-scripts
+          npm exec --yes --package=bun@1.4.5 -- bun install --frozen-lockfile --lockfile-only --ignore-scripts
+          npm ci --no-audit --no-fund
+          npm run continuity:check
+          npm run validate
+          npm audit --audit-level=low
+      - name: Commit reproducible manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json bun.lock
+          git commit -m "chore(deps): upgrade Vitest to 5.1.2"
+          git push origin HEAD:refs/heads/maintenance/major-final-20261129-run
