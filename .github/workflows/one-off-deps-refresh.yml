@@ -1,0 +1,37 @@
+name: One-off dependency refresh
+on:
+  push:
+    branches:
+      - maintenance/deps-refresh-20261129-run
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Refresh compatible dependencies
+        run: |
+          npm ci --no-fund --no-audit
+          npm update --save --include=dev --no-fund --no-audit
+          npm audit fix --no-fund
+          npm exec --yes --package=bun@1.4.5 -- bun install --lockfile-only --ignore-scripts
+      - name: Clean reproducibility and validation
+        run: |
+          npm ci --no-fund --no-audit
+          npm exec --yes --package=bun@1.4.5 -- bun install --frozen-lockfile --lockfile-only --ignore-scripts
+          npm run continuity:check
+          npm run validate
+          npm audit --audit-level=low
+      - name: Commit only dependency manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json bun.lock
+          git diff --cached --quiet || git commit -m "chore(deps): refresh compatible npm and Bun dependencies"
+          git push origin HEAD:refs/heads/maintenance/deps-refresh-20261129-run
