@@ -179,3 +179,6 @@
   - Vercel (deploy oficial, troca de projeto, env vars canônicas)
   - Supabase (project ref, providers de auth, funções publicadas, secrets ou modelo/provedor de embeddings)
 - Nunca deixe uma mudança remota importante apenas em dashboard ou memória oral
+
+## 29/11/2026 — manutenção de dependências
+Base GitHub verificada: `28f6ed186bfd72c0620d2f5060d4aca977937b51`. Candidato `chore/deps-safe-20261129`; validações registradas no [relatório](operational-reports/2026-11-29-safe-dependency-refresh.md). Não houve alteração direta em Vercel Production ou Supabase nem certificação do estado remoto nesta rodada. As informações anteriores são históricas.

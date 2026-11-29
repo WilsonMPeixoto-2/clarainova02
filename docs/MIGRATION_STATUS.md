@@ -153,3 +153,6 @@ A CLARAINOVA02 poderá ser tratada como quase travada quando estes cinco critér
 3. Supabase remoto sem leftovers ambíguos
 4. política explícita de `response cache`
 5. ajustes públicos prioritários conscientemente resolvidos ou postergados
+
+## Atualização de 29/11/2026
+A base atual de novembro foi confirmada no GitHub; atualização compatível do frontend e ferramentas validada na branch candidata. A etapa 3 do roadmap permanece parcial (backend Deno e migrações maiores pendentes); etapa 2 não concluída. Consulte `docs/operational-reports/2026-11-29-safe-dependency-refresh.md`. O estado remoto descrito acima é histórico e não foi novamente certificado nesta rodada.
