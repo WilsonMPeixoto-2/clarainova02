@@ -182,3 +182,6 @@
 
 ## 29/11/2026 — manutenção de dependências
 Base GitHub verificada: `28f6ed186bfd72c0620d2f5060d4aca977937b51`. Candidato `chore/deps-safe-20261129`; validações registradas no [relatório](operational-reports/2026-11-29-safe-dependency-refresh.md). Não houve alteração direta em Vercel Production ou Supabase nem certificação do estado remoto nesta rodada. As informações anteriores são históricas.
+
+## 29/11/2026 — segunda rodada
+PR #29 integrado em `8239b82b945f51a5cafcf1a0fa48313403532029`; Vercel Production dpl_FaP8RQSRwvy8hxsqibQLciP6Hq1M confirmado READY no fechamento anterior. Novo candidato `chore/major-dependencies-20261129`. Supabase oficial jasqctuzeznwdtbcuixn: acesso negado pelo conector; nenhuma alteração ou certificação do estado remoto.

@@ -3,26 +3,24 @@
 > Fonte oficial de verdade: `origin/main`
 
 ## Última atualização
-- Data: 29/11/2026
-- Branch de trabalho: `chore/deps-safe-20261129`
-- Base oficial observada: `28f6ed186bfd72c0620d2f5060d4aca977937b51`
-- Relatório: `docs/operational-reports/2026-11-29-safe-dependency-refresh.md`
+- Data: 29/11/2026 (segunda rodada)
+- Branch candidata: `chore/major-dependencies-20261129`
+- Base oficial observada: `8239b82b945f51a5cafcf1a0fa48313403532029`
+- Relatório: `docs/operational-reports/2026-11-29-02-major-dependency-refresh.md`
 
-## Estado da rodada
-- Etapa 3 do roadmap (atualização compatível) antecipada por solicitação expressa do usuário.
-- 37 declarações diretas atualizadas; auditoria npm de 28 para 0 vulnerabilidades reportadas; 33 suítes/132 testes e build aprovados; instalação limpa npm e lockfile Bun verificados.
-- Repetição independente: GitHub Actions run 46232736649, sucesso.
-- A base Deno das Edge Functions apresenta 67 erros de tipos em checagem independente; nenhum SDK/backend foi alterado.
-- Os registros de abril continuam históricos, não comprovam o estado remoto atual.
+## Estado
+- PR #29 integrado, produção Vercel READY confirmada.
+- Nova rodada: Motion 14, unpdf 2, Jest DOM 8, jsdom 31, Vitest 5/cobertura; sete dependências Python atualizadas.
+- Correção de ReferenceError do ChatSheet com dois testes de regressão.
+- 34 suítes/134 testes, build, npm audit (0) e pip-audit (0), pip check e PDF real aprovados. Runs 46315686672 e 46316514581.
+- Checagem TypeScript explícita: 111 erros remanescentes (115 antes), 1 na configuração Vite; a migração não introduziu novos diagnósticos. Não confundir com o gate padrão.
+- Deno: 67 erros preexistentes e candidato SDK também não aprovado. Supabase oficial inacessível pelo conector; backend não alterado.
 
-## Pendências e bloqueios
-- Integrar candidato apenas após checks; conferir deploy.
-- Estabilizar IA conforme etapa 2 do roadmap (Gemini ou Lovable AI); não houve alteração de modelos, corpus ou banco.
-- Corrigir baseline Deno e testar SDKs; avaliar migrações maiores separadamente.
-- Estado remoto não certificado nesta rodada.
-
-## Próxima ação
-Verificar checks, integração e deploy do candidato, depois retomar a estabilização do backend.
+## Pendências
+- Integrar candidato e confirmar publicação.
+- Revisar tipos reais frontend/Edge Functions; TypeScript 7 bloqueado pelo peer range, tipos Node 26 não promovidos.
+- Recuperar acesso ao Supabase oficial, estabilizar IA e realizar benchmark remoto. Etapa 3 parcial, etapa 2 pendente.
+- Browser smoke inicial bloqueado pelas bibliotecas ausentes no sandbox; verificar resultado posterior no PR.
 
 ## Preambulo obrigatório para qualquer IA
 1. Tratar `origin/main` como única fonte oficial de verdade.

@@ -156,3 +156,6 @@ A CLARAINOVA02 poderá ser tratada como quase travada quando estes cinco critér
 
 ## Atualização de 29/11/2026
 A base atual de novembro foi confirmada no GitHub; atualização compatível do frontend e ferramentas validada na branch candidata. A etapa 3 do roadmap permanece parcial (backend Deno e migrações maiores pendentes); etapa 2 não concluída. Consulte `docs/operational-reports/2026-11-29-safe-dependency-refresh.md`. O estado remoto descrito acima é histórico e não foi novamente certificado nesta rodada.
+
+## Segunda rodada — 29/11/2026
+Migrações major npm/Python validadas, regressão ChatSheet corrigida. Etapa 3 parcial: SDKs backend, TS major e baseline de tipos pendentes. Consulte o relatório operacional da segunda rodada. Nenhuma alteração em corpus, migrations ou provider.
