@@ -2,34 +2,37 @@
   "source_of_truth": "origin/main",
   "protocol_version": 2,
   "project": "CLARAINOVA02",
-  "last_integrated_main_sha": "28f6ed186bfd72c0620d2f5060d4aca977937b51",
-  "current_phase": "Manutenção de dependências (frontend validado; backend pendente)",
-  "active_block": "Etapa 3 do roadmap de novembro: atualização compatível de dependências",
-  "active_branch": "chore/deps-safe-20261129",
+  "last_integrated_main_sha": "8239b82b945f51a5cafcf1a0fa48313403532029",
+  "current_phase": "Atualizações major de frontend e ferramentas de corpus validadas; backend bloqueado",
+  "active_block": "Etapa 3 do roadmap: migrações major e testes",
+  "active_branch": "chore/major-dependencies-20261129",
   "last_tool": "ChatGPT",
   "last_machine": "Vercel Sandbox / GitHub Actions",
-  "last_update_utc": "2026-11-29",
+  "last_update_utc": "2026-11-29T22:14:00Z",
   "completed_items": [
-    "Base oficial de novembro confirmada no GitHub: 28f6ed186bfd72c0620d2f5060d4aca977937b51",
-    "Atualização compatível de dependências frontend e desenvolvimento validada em sandbox e GitHub Actions; 37 declarações diretas, 33 suítes e 132 testes aprovados, build aprovado.",
-    "Auditoria npm: 28 vulnerabilidades iniciais, 0 após atualização. Lockfiles npm e Bun regenerados e verificados."
+    "PR #29 integrado e Vercel Production READY no commit 8239b82b945f51a5cafcf1a0fa48313403532029",
+    "Seis dependências npm diretas migradas para nova major; sete dependências Python atualizadas; lockfiles reproduzíveis.",
+    "Regressão do ChatSheet reproduzida e corrigida; 34 suítes/134 testes, build e auditorias npm/Python sem vulnerabilidades reportadas.",
+    "PDF de duas páginas extraído e renderizado com dependências novas em sandbox."
   ],
   "pending_items": [
-    "Integrar a branch candidata após checks e verificar eventual deploy Vercel.",
-    "Etapa 2 do roadmap: estabilização do acesso à IA e confirmação da operação RAG.",
-    "Revisar 67 erros de tipos detectados na checagem Deno de base, antes de atualizar dependências das Edge Functions.",
-    "Avaliar migrações maiores de dependências em rodada separada."
+    "Integrar candidato após checks e confirmar deploy.",
+    "Tratar 111 diagnósticos TypeScript reais remanescentes da aplicação e 1 da configuração Vite.",
+    "Revisar 67 diagnósticos Deno e migração dos SDKs; acesso ao Supabase oficial negado.",
+    "TypeScript 7 incompatível com peer range do typescript-eslint; alinhar versões Node/types.",
+    "Etapa 2: confirmar acesso e operação de IA e benchmark remoto."
   ],
   "external_blockers": [
-    "Acesso à IA (Gemini/Lovable AI) depende da decisão registrada no roadmap; não alterado nesta rodada."
+    "Conector Supabase não tem permissão no projeto jasqctuzeznwdtbcuixn.",
+    "Decisão de acesso ao provedor IA segue pendente no roadmap."
   ],
-  "next_action": "Confirmar checks da branch candidata; integrar se aprovados; verificar deploy e retomar estabilização do backend.",
+  "next_action": "Confirmar checks, integrar candidato e verificar deploy; recuperar acesso ao projeto Supabase e corrigir baseline de tipagem.",
   "notes": [
-    "Histórico anterior de abril permanece nos relatórios e commits; não deve ser tratado como certificação de estado remoto em novembro.",
-    "Atualização frontend não alterou corpus, schema, modelos, Edge Functions, variáveis ou deploy manual.",
-    "Run GitHub Actions 46232736649 reproduziu as validações do sandbox."
+    "A solicitação de janela sem uso autoriza experimentar versões major; não autoriza ignorar incompatibilidade demonstrada.",
+    "Run 46315686672 e run 46316514581 validaram migrações npm. A checagem TypeScript real ainda apresenta dívida preexistente; gate padrão não cobre o tsconfig.app.json.",
+    "Dados e backend remoto intocados; teste browser inicial bloqueado por bibliotecas Chromium ausentes."
   ],
   "session_status": "ready_for_review",
-  "last_report": "docs/operational-reports/2026-11-29-safe-dependency-refresh.md",
-  "last_session_head_sha": "522b3aa0eae859672b99e0d97d13803c10385a45"
+  "last_report": "docs/operational-reports/2026-11-29-02-major-dependency-refresh.md",
+  "last_session_head_sha": "6dfb5373fe59fd8e23266484cdfca815a02bee52"
 }
