@@ -199,7 +199,6 @@ const ChatSheet = () => {
     isLoading,
     isStreaming,
     responseMode,
-    runtimeMode,
     closeChat,
     sendMessage,
     clearMessages,
@@ -505,6 +504,8 @@ const ChatSheet = () => {
   const headerContextLabel = hasMessages ? 'Sessão ativa' : 'Consulta institucional ao SEI-Rio';
   const showHeaderActionLabels = !isMobile && resolvedPanelWidth >= 1180;
   const showPanelSizeControl = false;
+  const showSizeControlLabel = !isMobile && resolvedPanelWidth >= 1280;
+  const responseModePresentation = getChatResponseModePresentation(responseMode);
   const isDenseDesktopHeader = !isMobile && hasMessages && resolvedPanelWidth < 1120;
 
   if (typeof document === 'undefined') {
