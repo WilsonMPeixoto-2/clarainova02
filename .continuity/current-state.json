@@ -2,48 +2,34 @@
   "source_of_truth": "origin/main",
   "protocol_version": 2,
   "project": "CLARAINOVA02",
-  "last_integrated_main_sha": "7ea1c76a0a8d7b928e430d7f437961b74457049d",
-  "current_phase": "Polimento editorial/visual da aba do chat concluido localmente em main",
-  "active_block": "Publicacao do bloco de polimento editorial/visual da aba do chat",
-  "active_branch": "main",
-  "last_tool": "CODEX",
-  "last_machine": "WILSON-MP",
-  "last_update_utc": "2026-04-21T05:41:58.7776840Z",
+  "last_integrated_main_sha": "28f6ed186bfd72c0620d2f5060d4aca977937b51",
+  "current_phase": "Manutenção de dependências (frontend validado; backend pendente)",
+  "active_block": "Etapa 3 do roadmap de novembro: atualização compatível de dependências",
+  "active_branch": "chore/deps-safe-20261129",
+  "last_tool": "ChatGPT",
+  "last_machine": "Vercel Sandbox / GitHub Actions",
+  "last_update_utc": "2026-11-29",
   "completed_items": [
-    "A linha oficial `origin/main` local nesta rodada esta em `7ea1c76a0a8d7b928e430d7f437961b74457049d`, com o ajuste conceitual ja consolidado em `main`.",
-    "O frontend publico e o chat permanecem maduros: home forte, resposta estruturada, exportacao em PDF, impressao, copia, feedback e boa responsividade.",
-    "O backend RAG segue robusto com `gemini-3.1-pro-preview` como primario, `gemini-3.1-flash-lite-preview` como fallback, retrieval governado, repair chain e caches ativos.",
-    "O corpus remoto auditado segue operacionalmente saudavel: `23` documentos totais, `17` ativos, `23` processados e `289/289` chunks ativos com embedding.",
-    "O housekeeping remoto foi concluido no projeto vinculado: `public.users`, `public.posts` e `public.comments` foram removidas; `public.set_updated_at` recebeu `search_path` explicito; os caches receberam comentario operacional sobre `service_role`.",
-    "A rodada anterior melhorou a qualidade intrinseca da resposta: follow-up lexical e embedding foram separados, o packing ganhou prioridade explicita e o quality gate editorial passou a reparar respostas rasas, truncadas ou genericas.",
-    "O contrato de resposta foi reforcado para diferenciar melhor `direto` e `didatico`, com menos compressao no `direto` e mais densidade explicativa no `didatico`.",
-    "O benchmark controlado anterior confirmou melhora objetiva: `truncatedSteps` caiu de `1` para `0`, `direto.conciseButComplete` subiu de `0` para `1` e `avgSummaryChars` subiu de `285.67` para `340.67`.",
-    "Nesta rodada curta, o defeito residual do `didatico` conceitual foi resolvido no fallback: pergunta conceitual voltou como `explicacao`, sem etapas artificiais, com resumo limpo e sem observacoes procedimentais indevidas.",
-    "O polimento editorial/visual da aba do chat foi implementado com foco em composer, tipografia, contraste, hierarquia, modos de resposta, etapas e navegacao de respostas longas.",
-    "O frontend agora conversa melhor com o formato real da resposta: `direto` vs `didatico` e `checklist` vs `passo_a_passo` ganharam labels, seções e densidades mais semanticamente coerentes.",
-    "O composer ficou mais alto, o input ganhou mais respiro, as etapas deixaram de nascer escondidas em cenarios comuns e os numeros passaram a aparecer com significado explicito (`Passo 1`, `Etapa 1`, `Fonte 1`).",
-    "A area de feedback ficou menos pesada visualmente e a resposta ganhou navegacao interna por seções quando o volume de conteudo justifica isso.",
-    "A validacao local ficou verde nesta rodada: `npm run validate` passou com `33` suites e `132` testes.",
-    "A verificacao visual local foi feita com Playwright, usando respostas estruturadas simuladas em `localStorage` para evitar consumo da API e confirmar o comportamento em desktop e mobile."
+    "Base oficial de novembro confirmada no GitHub: 28f6ed186bfd72c0620d2f5060d4aca977937b51",
+    "Atualização compatível de dependências frontend e desenvolvimento validada em sandbox e GitHub Actions; 37 declarações diretas, 33 suítes e 132 testes aprovados, build aprovado.",
+    "Auditoria npm: 28 vulnerabilidades iniciais, 0 após atualização. Lockfiles npm e Bun regenerados e verificados."
   ],
   "pending_items": [
-    "Fazer commit, push e deploy deste bloco em producao a partir de `main`.",
-    "Decidir se a proxima rodada volta ao backend para qualidade textual/editorial da resposta ou se fecha apenas microajustes finais da interface.",
-    "Se houver continuidade de frontend, revisar finamente a toolbar superior e a experiencia de referencias muito longas."
+    "Integrar a branch candidata após checks e verificar eventual deploy Vercel.",
+    "Etapa 2 do roadmap: estabilização do acesso à IA e confirmação da operação RAG.",
+    "Revisar 67 erros de tipos detectados na checagem Deno de base, antes de atualizar dependências das Edge Functions.",
+    "Avaliar migrações maiores de dependências em rodada separada."
   ],
   "external_blockers": [
-    "Google OAuth administrativo continua dependente de configuracao externa no Supabase/Google.",
-    "Os modelos Gemini de geracao ainda estao em `preview`, com risco externo de disponibilidade e mudanca de identificadores.",
-    "Leaked Password Protection do Supabase Auth segue desabilitado e depende de ajuste externo de configuracao."
+    "Acesso à IA (Gemini/Lovable AI) depende da decisão registrada no roadmap; não alterado nesta rodada."
   ],
-  "next_action": "Publicar o bloco de polimento editorial/visual da aba do chat em producao e escolher o proximo foco entre backend de resposta e microajustes finais de UI.",
+  "next_action": "Confirmar checks da branch candidata; integrar se aprovados; verificar deploy e retomar estabilização do backend.",
   "notes": [
-    "O foco desta rodada foi a apresentacao editorial da resposta, nao redesign amplo do produto.",
-    "A verificacao remota final mostrou que o caso conceitual residual foi corrigido no fallback estruturado.",
-    "A rodada de UI nao consumiu a API para validacao visual: as capturas locais usaram respostas simuladas persistidas no storage do navegador.",
-    "O build continua emitindo warnings de chunks grandes, sobretudo nos bundles de PDF/admin; isso e otimizacao futura, nao bloqueio de release."
+    "Histórico anterior de abril permanece nos relatórios e commits; não deve ser tratado como certificação de estado remoto em novembro.",
+    "Atualização frontend não alterou corpus, schema, modelos, Edge Functions, variáveis ou deploy manual.",
+    "Run GitHub Actions 46232736649 reproduziu as validações do sandbox."
   ],
-  "session_status": "ready_for_production",
-  "last_report": "docs/operational-reports/2026-04-21-chat-editorial-polish.md",
-  "last_session_head_sha": "7ea1c76a0a8d7b928e430d7f437961b74457049d"
+  "session_status": "ready_for_review",
+  "last_report": "docs/operational-reports/2026-11-29-safe-dependency-refresh.md",
+  "last_session_head_sha": "522b3aa0eae859672b99e0d97d13803c10385a45"
 }
