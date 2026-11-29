@@ -1,0 +1,67 @@
+name: Major dependency experiments
+on:
+  push:
+    branches: [maintenance/major-deps-20261129-run]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Baseline and candidate validation
+        shell: bash
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm ci --no-audit --no-fund
+          npm run validate
+          npx tsc -p tsconfig.app.json --pretty false > /tmp/base-app.log 2>&1 || true
+          npx tsc -p tsconfig.node.json --pretty false > /tmp/base-node.log 2>&1 || true
+          grep -E '^.*error TS' /tmp/base-app.log | sort > /tmp/base-app-errors || true
+          grep -E '^.*error TS' /tmp/base-node.log | sort > /tmp/base-node-errors || true
+          trial() {
+            local name="$1"; shift
+            echo "::group::Candidate $name"
+            if npm install --no-fund --no-audit "$@" && npm run validate && npm audit --audit-level=low; then
+              npx tsc -p tsconfig.app.json --pretty false > /tmp/candidate-app.log 2>&1 || true
+              npx tsc -p tsconfig.node.json --pretty false > /tmp/candidate-node.log 2>&1 || true
+              grep -E '^.*error TS' /tmp/candidate-app.log | sort > /tmp/candidate-app-errors || true
+              grep -E '^.*error TS' /tmp/candidate-node.log | sort > /tmp/candidate-node-errors || true
+              if [ -z "$(comm -13 /tmp/base-app-errors /tmp/candidate-app-errors)" ] && [ -z "$(comm -13 /tmp/base-node-errors /tmp/candidate-node-errors)" ]; then
+                git add package.json package-lock.json
+                git commit -m "chore(deps): upgrade $name"
+                echo "ACCEPTED $name"
+              else
+                echo "REJECTED $name: new type diagnostics"
+                comm -13 /tmp/base-app-errors /tmp/candidate-app-errors
+                comm -13 /tmp/base-node-errors /tmp/candidate-node-errors
+                git restore package.json package-lock.json
+                npm ci --no-audit --no-fund
+              fi
+            else
+              echo "REJECTED $name: installation, validation or audit"
+              git restore package.json package-lock.json
+              npm ci --no-audit --no-fund
+            fi
+            echo "::endgroup::"
+          }
+          trial motion motion@14.14.0
+          trial unpdf unpdf@2.2.3
+          trial jest-dom --save-dev @testing-library/jest-dom@8.0.0
+          trial jsdom --save-dev jsdom@31.0.1
+          trial vitest --save-dev vitest@5.1.2 @vitest/coverage-v8@5.1.2
+          npm exec --yes --package=bun@1.4.5 -- bun install --lockfile-only --ignore-scripts
+          npm exec --yes --package=bun@1.4.5 -- bun install --frozen-lockfile --lockfile-only --ignore-scripts
+          npm ci --no-audit --no-fund
+          npm run validate
+          npm audit --audit-level=low
+          git add bun.lock
+          git diff --cached --quiet || git commit -m "chore(deps): synchronize Bun lockfile"
+          git push origin HEAD:refs/heads/maintenance/major-deps-20261129-run
