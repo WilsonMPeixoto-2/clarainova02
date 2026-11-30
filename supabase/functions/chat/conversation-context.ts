@@ -176,7 +176,7 @@ export function buildContextualizedEmbeddingQuery(
     previousUserContent,
     formatContextSummary(previousAssistantSummary),
   ]
-    .filter(Boolean)
+    .filter((part): part is string => Boolean(part))
     .map((part) => compactWhitespace(part))
     .join('. ');
 

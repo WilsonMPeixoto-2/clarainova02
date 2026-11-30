@@ -280,14 +280,6 @@ function adaptStructuredResponseForMode(
   };
 }
 
-function buildConfidenceLabel(value: number | null) {
-  if (value == null) return null;
-  if (value >= 0.86) return 'confiança alta';
-  if (value >= 0.66) return 'confiança boa';
-  if (value >= 0.45) return 'confiança moderada';
-  return 'confiança reduzida';
-}
-
 export function safeParseClaraStructuredEnvelope(value: unknown): ClaraStructuredEnvelope | null {
   const parsed = ClaraStructuredEnvelopeSchema.safeParse(value);
   return parsed.success ? parsed.data : null;
@@ -837,8 +829,8 @@ export function buildPreviewStructuredResponse(
       ...base.observacoesFinais,
     ],
     termosDestacados: [
-      { texto: 'Ambiente demonstrativo', tipo: 'atencao' },
-      { texto: 'Base oficial', tipo: 'acao' },
+      { texto: 'Ambiente demonstrativo', tipo: 'atencao' as const },
+      { texto: 'Base oficial', tipo: 'acao' as const },
       ...base.termosDestacados,
     ].slice(0, 4),
     referenciasFinais: [

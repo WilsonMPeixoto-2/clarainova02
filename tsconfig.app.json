@@ -16,6 +16,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
+      "npm:zod@4.3.6": ["./node_modules/zod"],
       "@/*": [
         "./src/*"
       ]

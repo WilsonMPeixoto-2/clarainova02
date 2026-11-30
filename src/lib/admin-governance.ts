@@ -239,7 +239,6 @@ export function resolveDocumentOperationalState(input: {
   const expectedChunks = Math.max(0, input.expectedChunks);
   const savedChunks = Math.max(0, Math.min(input.savedChunks, expectedChunks || input.savedChunks));
   const embeddedChunks = Math.max(0, Math.min(input.embeddedChunks, savedChunks));
-  const missingEmbeddings = Math.max(expectedChunks - embeddedChunks, 0);
 
   if (expectedChunks === 0 || savedChunks === 0 || savedChunks < expectedChunks) {
     const missingChunks = Math.max(expectedChunks - savedChunks, 0);

@@ -2,6 +2,7 @@ export interface Document {
   id: string;
   name: string;
   file_path: string;
+  document_hash?: string | null;
   status: string;
   created_at: string;
   is_active?: boolean;

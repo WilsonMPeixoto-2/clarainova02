@@ -1,5 +1,3 @@
-import { type ClaraStructuredResponse } from './response-schema.ts';
-
 export const CHAT_RESPONSE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export type ChatResponseCacheStatus = 'hit' | 'miss' | 'store_failed';

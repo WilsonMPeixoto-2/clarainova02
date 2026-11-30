@@ -1,7 +1,7 @@
 import HeroBackgroundOGL from '@/components/animations/HeroBackgroundOGL';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, ChatCircle, ShieldCheck, EnvelopeSimple, LinkedinLogo } from '@phosphor-icons/react';
+import { ArrowRight, ChatCircle, ShieldCheck, EnvelopeSimple } from '@phosphor-icons/react';
 import Balancer from 'react-wrap-balancer';
 import ClaraParticles3D from '@/components/animations/ClaraParticles3D';
 import NeuralParticleSystem from '@/components/animations/NeuralParticleSystem';
@@ -12,7 +12,7 @@ import claraHeroFallback4k from '@/assets/clara-hero-4k.jpg';
 import claraHeroPremiumAvif from '@/assets/generated/clara-hero-premium.avif';
 import claraHeroPremiumWebp from '@/assets/generated/clara-hero-premium.webp';
 import { getUhdDisplaySnapshot, subscribeToUhdDisplay } from '@/lib/displayProfile';
-import { SITE_CONTACT_EMAIL, SITE_CONTACT_MAILTO } from '@/lib/site-identity';
+import { SITE_CONTACT_MAILTO } from '@/lib/site-identity';
 import { Link } from 'react-router-dom';
 
 const HERO_MOBILE_QUERY = '(max-width: 1023px)';
@@ -58,7 +58,7 @@ const HeroSection = () => {
     getUhdDisplaySnapshot
   );
 
-  const [heroMode, setHeroMode] = useState<'video' | 'image'>(() => {
+  const [heroMode] = useState<'video' | 'image'>(() => {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hero') === 'video') {
       return 'video';
     }

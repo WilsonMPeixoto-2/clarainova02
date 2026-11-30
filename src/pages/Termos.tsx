@@ -5,7 +5,6 @@ import {
   SITE_CANONICAL_URL,
   SITE_CONTACT_EMAIL,
   SITE_DESCRIPTION,
-  SITE_NAME,
   SITE_PUBLIC_NATURE,
 } from "@/lib/site-identity";
 

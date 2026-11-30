@@ -52,7 +52,7 @@ export function buildDocumentRescueOrFilter(
   plan: DocumentRescuePlan | null | undefined,
 ): string | null {
   const filters = buildRetrievalGovernanceFilters(plan);
-  if (!hasRetrievalGovernanceFilters(filters)) {
+  if (!filters || !hasRetrievalGovernanceFilters(filters)) {
     return null;
   }
 
@@ -68,7 +68,7 @@ export function buildGovernedSearchMode(
   baseMode: "hybrid" | "keyword_only",
   filters: RetrievalGovernanceFilters | null | undefined,
 ): "hybrid" | "keyword_only" | "hybrid_governed" | "keyword_only_governed" {
-  if (!hasRetrievalGovernanceFilters(filters)) {
+  if (!filters || !hasRetrievalGovernanceFilters(filters)) {
     return baseMode;
   }
 

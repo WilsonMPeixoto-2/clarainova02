@@ -12,7 +12,7 @@ export {
   type StructuredResponseQualityAssessment,
   type StructuredResponseQualityIssue,
 } from "./response-quality.ts";
-import { assessStructuredResponseQuality, type ChatIntentLabel } from "./response-quality.ts";
+import type { ChatIntentLabel } from "./response-quality.ts";
 
 export const claraReferenceSchema = z.object({
   id: z.number().int().positive(),
@@ -223,14 +223,6 @@ export const claraResponseJsonSchema = {
     "analiseDaResposta",
   ],
 } as const;
-
-function buildConfidenceLabel(value: number | null) {
-  if (value == null) return null;
-  if (value >= 0.86) return "confianca alta";
-  if (value >= 0.66) return "confianca boa";
-  if (value >= 0.45) return "confianca moderada";
-  return "confianca reduzida";
-}
 
 function takeFirstSentence(value: string) {
   const trimmed = value.trim();

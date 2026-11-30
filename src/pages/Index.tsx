@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import TrustSection from "@/components/TrustSection";
 import GlobalStars from "@/components/animations/GlobalStars";
 import { useChat } from "@/hooks/useChatStore";
 import { DocumentMeta } from "@/components/DocumentMeta";

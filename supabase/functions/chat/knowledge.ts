@@ -755,7 +755,7 @@ FONTE-ALVO NOMEADA PELO USUARIO:
 }
 
 export function identifyAdjacentChunkRequests(
-  chunks: RetrievedChunk[],
+  _chunks: RetrievedChunk[],
   selectedChunks: Array<{ similarity: number; document_id?: string; chunk_index?: number }>,
 ): AdjacentChunkRequest[] {
   const highScoreThreshold = STRONG_RRF_SCORE * 1.5;

@@ -1,5 +1,5 @@
 import { ShieldCheck, FileText, BookmarkSimple } from '@phosphor-icons/react';
-import { motion } from 'motion/react';
+import { motion, type Variants } from 'motion/react';
 
 export default function TrustSection() {
   const pillars = [
@@ -32,7 +32,7 @@ export default function TrustSection() {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,

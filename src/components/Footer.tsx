@@ -5,7 +5,6 @@ import {
   SITE_CONTACT_EMAIL,
   SITE_CONTACT_MAILTO,
   SITE_NAME,
-  SITE_PUBLIC_NATURE,
 } from '@/lib/site-identity';
 
 const Footer = () => {

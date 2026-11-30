@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import ErrorBoundary from '@/components/ErrorBoundary';
 
-function ThrowError() {
+function ThrowError(): never {
   throw new Error('Test error');
 }
 
