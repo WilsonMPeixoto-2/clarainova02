@@ -2,6 +2,6 @@ beautifulsoup4==4.15.0
 pdfminer.six==20260107
 pdfplumber==0.11.11
 Pillow==13.0.0
-pypdfium2==5.15.2
-reportlab==5.1.2
+pypdfium2==5.16.0
+reportlab==5.2.0
 requests==2.34.2
