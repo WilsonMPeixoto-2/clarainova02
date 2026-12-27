@@ -2,37 +2,39 @@
   "source_of_truth": "origin/main",
   "protocol_version": 2,
   "project": "CLARAINOVA02",
-  "last_integrated_main_sha": "8239b82b945f51a5cafcf1a0fa48313403532029",
-  "current_phase": "Atualizações major de frontend e ferramentas de corpus validadas; backend bloqueado",
-  "active_block": "Etapa 3 do roadmap: migrações major e testes",
-  "active_branch": "chore/major-dependencies-20261129",
+  "last_integrated_main_sha": "8dcf114de1b3d0dfd147ed1a9fbae7825ab83b63",
+  "current_phase": "Manutenção de dependências frontend validada localmente; backend permanece bloqueado",
+  "active_block": "Patches Radix/TanStack e confirmação da publicação",
+  "active_branch": "chore/clara-ui-deps-20261227",
   "last_tool": "ChatGPT",
-  "last_machine": "Vercel Sandbox / GitHub Actions",
-  "last_update_utc": "2026-11-29T22:14:00Z",
+  "last_machine": "Dot cloud",
+  "last_update_utc": "2026-12-27T09:33:03Z",
   "completed_items": [
     "PR #29 integrado e Vercel Production READY no commit 8239b82b945f51a5cafcf1a0fa48313403532029",
     "Seis dependências npm diretas migradas para nova major; sete dependências Python atualizadas; lockfiles reproduzíveis.",
     "Regressão do ChatSheet reproduzida e corrigida; 34 suítes/134 testes, build e auditorias npm/Python sem vulnerabilidades reportadas.",
-    "PDF de duas páginas extraído e renderizado com dependências novas em sandbox."
+    "PDF de duas páginas extraído e renderizado com dependências novas em sandbox.",
+    "PR #31 de 25/12 integrado e verificado no main 8dcf114de1b3d0dfd147ed1a9fbae7825ab83b63.",
+    "TypeScript da aplicação confirmado limpo em 25/12 e novamente no candidato de 27/12.",
+    "Sete patches Radix/TanStack: 134 testes, build, npm audit 0, TypeScript app explícito, lockfiles npm/Bun sincronizados, Chromium fixture e chat real/rotas legais aprovados. Diferença de tooltip pós-clique explicada pelo código upstream e teclado preservado."
   ],
   "pending_items": [
     "Integrar candidato após checks e confirmar deploy.",
-    "Tratar 111 diagnósticos TypeScript reais remanescentes da aplicação e 1 da configuração Vite.",
     "Revisar 67 diagnósticos Deno e migração dos SDKs; acesso ao Supabase oficial negado.",
     "TypeScript 7 incompatível com peer range do typescript-eslint; alinhar versões Node/types.",
-    "Etapa 2: confirmar acesso e operação de IA e benchmark remoto."
+    "Etapa 2: confirmar acesso e operação de IA e benchmark remoto.",
+    "TS2769 da configuração Vite, preexistente; alerta Pillow 13.0.0 acompanhado separadamente; acessibilidade do Progress (aria-valuenow ausente na baseline)."
   ],
   "external_blockers": [
     "Conector Supabase não tem permissão no projeto jasqctuzeznwdtbcuixn.",
     "Decisão de acesso ao provedor IA segue pendente no roadmap."
   ],
-  "next_action": "Confirmar checks, integrar candidato e verificar deploy; recuperar acesso ao projeto Supabase e corrigir baseline de tipagem.",
+  "next_action": "Confirmar CI e integração/publicação; manter acompanhamento Pillow e recuperar acesso oficial ao Supabase.",
   "notes": [
     "A solicitação de janela sem uso autoriza experimentar versões major; não autoriza ignorar incompatibilidade demonstrada.",
     "Run 46315686672 e run 46316514581 validaram migrações npm. A checagem TypeScript real ainda apresenta dívida preexistente; gate padrão não cobre o tsconfig.app.json.",
     "Dados e backend remoto intocados; teste browser inicial bloqueado por bibliotecas Chromium ausentes."
   ],
   "session_status": "ready_for_review",
-  "last_report": "docs/operational-reports/2026-11-29-02-major-dependency-refresh.md",
-  "last_session_head_sha": "6dfb5373fe59fd8e23266484cdfca815a02bee52"
+  "last_report": "docs/operational-reports/2026-12-27-ui-dependency-refresh.md"
 }
